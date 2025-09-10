@@ -1,0 +1,1568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KOPPEE - Coffee Shop</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: #0f172a;
+            color: #fff;
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header and Navigation */
+        header {
+            background-color: rgba(15, 23, 42, 0.95);
+            padding: 20px 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 32px;
+            font-weight: 700;
+            color: #f8f8f7;
+            text-decoration: none;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-item {
+            position: relative;
+            margin-left: 30px;
+        }
+
+        .nav-link {
+            color: #fff;
+            text-decoration: none;
+            font-size: 18px;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-link:hover {
+            color: #ff7a00;
+        }
+
+        .dropdown {
+            position: relative;
+        }
+
+        .dropdown-menu {
+            position: absolute;
+            background-color: #1e293b;
+            width: 200px;
+            top: 100%;
+            left: 0;
+            display: none;
+            list-style: none;
+            padding: 10px 0;
+            border-radius: 5px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            z-index: 1001;
+        }
+
+        .dropdown-item {
+            padding: 10px 20px;
+        }
+
+        .dropdown-item a {
+            color: #fff;
+            text-decoration: none;
+            display: block;
+            transition: color 0.3s ease;
+        }
+
+        .dropdown-item a:hover {
+            color: #ff7a00;
+            padding-left: 5px;
+        }
+
+        .dropdown:hover .dropdown-menu {
+            display: block;
+        }
+
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            font-size: 24px;
+            color: #fff;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .carousel {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+        }
+        
+        .carousel-inner {
+            width: 100%;
+            height: 100%;
+            position: relative;
+        }
+        
+        .carousel-item {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 1.5s ease;
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .carousel-item.active {
+            opacity: 1;
+        }
+        
+        .carousel-item:nth-child(1) {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('./assets/carousel-1.jpg');
+        }
+        
+        .carousel-item:nth-child(2) {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1442512595331-e89e73853f31?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80');
+        }
+        
+        .carousel-item:nth-child(3) {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1463797221720-6b07e6426c24?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1171&q=80');
+        }
+        
+        .carousel-control {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(248, 189, 133, 0.514);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 10;
+            transition: all 0.3s ease;
+        }
+        
+        .carousel-control:hover {
+            background: rgb(236, 170, 108);
+        }
+        
+        .carousel-control.prev {
+            left: 30px;
+        }
+        
+        .carousel-control.next {
+            right: 30px;
+        }
+        
+        .carousel-control i {
+            font-size: 24px;
+            color: white;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 5;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100%;
+            text-align: center;
+            padding: 0 20px;
+        }
+        
+        .subtitle {
+            font-size: 1rem;
+            color: #f8b06c;
+            margin-bottom: 8px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+        
+        .title {
+            font-size: 5rem;
+            color: #fff;
+            margin-bottom: 20px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        
+        .since {
+            display: flex;
+            align-items: center;
+            margin-top: 10px;
+        }
+        
+      
+        
+        .since-text {
+            font-size: 1.2rem;
+            color: #fff;
+            letter-spacing: 2px;
+        }
+        
+        .carousel-indicators {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 15px;
+            z-index: 10;
+        }
+        
+        .indicator {
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.5);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .indicator.active {
+            background: #f0ab6c;
+            transform: scale(1.2);
+        }
+        
+        @media (max-width: 768px) {
+            .title {
+                font-size: 3.5rem;
+            }
+            
+            .subtitle {
+                font-size: 1.2rem;
+            }
+            
+            .carousel-control {
+                width: 40px;
+                height: 40px;
+            }
+            
+            .carousel-control.prev {
+                left: 15px;
+            }
+            
+            .carousel-control.next {
+                right: 15px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .title {
+                font-size: 2.5rem;
+            }
+            
+            .subtitle {
+                font-size: 1rem;
+            }
+            
+            .since-text {
+                font-size: 1rem;
+            }
+        }
+
+        /* About Section */
+           .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .section {
+            padding: 80px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            color: #8B4513;
+        }
+        
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.2rem;
+            margin-bottom: 50px;
+            color: #FF7A00;
+            position: relative;
+            display: inline-block;
+            width: 100%;
+        }
+        
+        .section-subtitle:after {
+            content: "";
+            position: absolute;
+            width: 80px;
+            height: 2px;
+            background: #FF7A00;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        /* About Section */
+        .about {
+            background-color: #fceee8;
+            padding: 60px 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+        }
+        
+        .about-text {
+            flex: 1;
+            padding: 20px;
+        }
+        
+        .about-text h3 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: #8B4513;
+        }
+        
+        .about-text p {
+            margin-bottom: 15px;
+            color: #5a4a42;
+            line-height: 1.8;
+        }
+        
+        .learn-more-btn {
+            display: inline-block;
+            background: #8B4513;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            margin-top: 15px;
+            border: 2px solid #8B4513;
+        }
+        
+        .learn-more-btn:hover {
+            background: #FFCC80;
+            color: #8B4513;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .about-image {
+            flex: 1;
+            text-align: center;
+            position: relative;
+        }
+        
+        .about-image img {
+            width: 100%;
+            max-width: 400px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .about-image:before {
+            content: "";
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border: 5px solid #FFCC80;
+            border-radius: 10px;
+            top: -20px;
+            left: -20px;
+            z-index: -1;
+        }
+        
+        /* Text Alignment */
+        .text-left {
+            text-align: left;
+        }
+        
+        .text-right {
+            text-align: right;
+        }
+        
+        /* Responsive Styles */
+        @media screen and (max-width: 968px) {
+            .about-content {
+                flex-direction: column;
+            }
+            
+            .about-image:before {
+                display: none;
+            }
+            
+            .about-text {
+                text-align: center !important;
+            }
+        }
+        
+        @media screen and (max-width: 480px) {
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .about {
+                padding: 40px 20px;
+            }
+            
+            .about-text h3 {
+                font-size: 1.7rem;
+            }
+        }
+
+        /* Footer */
+        footer {
+            background-color: #0b1120;
+            padding: 40px 0;
+            text-align: center;
+        }
+
+        .footer-text {
+            color: #94a3b8;
+            margin-top: 20px;
+        }
+
+        /* Responsive Styles */
+        @media screen and (max-width: 968px) {
+            .about-content {
+                flex-direction: column;
+            }
+            
+            .hero-title {
+                font-size: 2.8rem;
+            }
+        }
+
+        @media screen and (max-width: 768px) {
+            .hamburger {
+                display: block;
+            }
+
+            .nav-menu {
+                position: fixed;
+                top: 80px;
+                right: -100%;
+                background-color: #1e293b;
+                width: 80%;
+                height: calc(100vh - 80px);
+                flex-direction: column;
+                padding: 40px 20px;
+                transition: right 0.5s ease;
+                box-shadow: -5px 0 15px rgba(0, 0, 0, 0.3);
+            }
+
+            .nav-menu.active {
+                right: 0;
+            }
+
+            .nav-item {
+                margin: 15px 0;
+            }
+
+            .dropdown-menu {
+                position: static;
+                width: 100%;
+                margin-top: 10px;
+                display: none;
+                box-shadow: none;
+                background-color: #334155;
+            }
+
+            .dropdown.active .dropdown-menu {
+                display: block;
+            }
+
+            .hero-title {
+                font-size: 2.5rem;
+            }
+        }
+
+        @media screen and (max-width: 480px) {
+            .hero-title {
+                font-size: 2rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .logo {
+                font-size: 26px;
+            }
+        }
+
+         /* Services Section */
+            .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .section {
+            padding: 80px 0;
+            position: relative;
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            color: #8B4513;
+        }
+        
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.2rem;
+            margin-bottom: 50px;
+            color: #FF7A00;
+            position: relative;
+            display: inline-block;
+            width: 100%;
+        }
+        
+        .section-subtitle:after {
+            content: "";
+            position: absolute;
+            width: 80px;
+            height: 2px;
+            background: #FF7A00;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        /* Services Section */
+        .services {
+            background-color: #fceee8;
+        }
+        
+        .services-container {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+        }
+        
+        .service-item {
+            display: flex;
+            gap: 20px;
+            padding: 25px;
+            background: rgba(255, 255, 255, 0.7);
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease;
+        }
+        
+        .service-item:hover {
+            transform: translateY(-5px);
+        }
+        
+        .service-icon {
+            width: 70px;
+            height: 70px;
+            background: #FFCC80;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        
+        .service-icon i {
+            font-size: 30px;
+            color: #8B4513;
+        }
+        
+        .service-image {
+            width: 100px;
+            height: 100px;
+            border-radius: 10px;
+            overflow: hidden;
+            flex-shrink: 0;
+            border: 3px solid #FFCC80;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        .service-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .service-content h3 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            color: #8B4513;
+        }
+        
+        .service-content p {
+            color: #5a4a42;
+            line-height: 1.6;
+        }
+        
+        /* Floating Arrow Box */
+.floating-arrow-box {
+    position: fixed;
+    bottom: 20px;       /* slightly closer to bottom */
+    right: 20px;        /* slightly closer to side */
+    width: 35px;        /* smaller width */
+    height: 60px;       /* smaller height */
+    background: linear-gradient(135deg, #FFCC80, #FFA726);
+    border-radius: 8px; /* slightly smaller radius */
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    padding: 4px 0;     /* less padding */
+    cursor: pointer;
+    z-index: 1000;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+    animation: bounce 2s infinite;
+    transition: all 0.3s ease;
+}
+
+        
+        .floating-arrow-box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+        }
+        
+        .arrow {
+            width: 30px;
+            height: 30px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #8B4513;
+            font-size: 20px;
+            transition: all 0.3s ease;
+        }
+        
+        .arrow:hover {
+            transform: scale(1.2);
+            color: #5D4037;
+        }
+        
+        .divider {
+            width: 30px;
+            height: 2px;
+            background: rgba(139, 69, 19, 0.5);
+            border-radius: 1px;
+        }
+        
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateY(0);
+            }
+            40% {
+                transform: translateY(-15px);
+            }
+            60% {
+                transform: translateY(-7px);
+            }
+        }
+        
+        /* Decorative Images */
+        .decorative-image {
+            position: absolute;
+            z-index: 1;
+            opacity: 0.1;
+        }
+        
+        .deco-img-1 {
+            top: 20%;
+            left: 5%;
+            width: 150px;
+        }
+        
+        .deco-img-2 {
+            top: 60%;
+            right: 5%;
+            width: 120px;
+        }
+        
+        .deco-img-3 {
+            bottom: 10%;
+            left: 10%;
+            width: 100px;
+        }
+        
+        /* Responsive Styles */
+        @media screen and (max-width: 968px) {
+            .services-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .decorative-image {
+                display: none;
+            }
+            
+            .floating-arrow-box {
+                width: 50px;
+                height: 100px;
+            }
+            
+            .arrow {
+                font-size: 18px;
+            }
+        }
+        
+        @media screen and (max-width: 768px) {
+            .service-item {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .service-icon, .service-image {
+                margin: 0 auto;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+        
+        @media screen and (max-width: 480px) {
+            .floating-arrow-box {
+                bottom: 20px;
+                right: 20px;
+                width: 45px;
+                height: 90px;
+            }
+            
+            .arrow {
+                font-size: 16px;
+            }
+            
+            .service-image {
+                width: 80px;
+                height: 80px;
+            }
+        }
+
+        /* 50 percent off */
+    
+         .special-offer-section {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 20px;
+        }
+        
+        .offer-container {
+            width: 100%;
+            max-width: 800px;
+            background: 
+                linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), 
+                url('./assets/coffee\ beans.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            border-radius: 15px;
+            padding: 60px 40px;
+            text-align: center;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .offer-container::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 165, 0, 0.2) 0%, transparent 70%);
+            transform: rotate(30deg);
+            z-index: 0;
+        }
+        
+        .offer-content {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .discount {
+            font-size: 5rem;
+            font-weight: 800;
+            color: #FFA500;
+            text-shadow: 3px 3px 0 rgba(0, 0, 0, 0.3);
+            margin-bottom: 10px;
+            line-height: 1;
+        }
+        
+        .title {
+            font-size: 2.2rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: #FFFFFF;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .description {
+            font-size: 1.1rem;
+            margin-bottom: 40px;
+            color: #DDD;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.6;
+        }
+        
+        .input-box {
+            display: flex;
+            justify-content: center;
+            max-width: 500px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 50px;
+            padding: 5px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .email-input {
+            flex: 1;
+            padding: 15px 20px;
+            border: none;
+            background: transparent;
+            font-size: 1rem;
+            outline: none;
+            color: #333;
+        }
+        
+        .email-input::placeholder {
+            color: #888;
+        }
+        
+        .signup-btn {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 50px;
+            background: linear-gradient(to right, #FF8C00, #FFA500);
+            color: white;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 3px 10px rgba(255, 165, 0, 0.3);
+            transition: all 0.3s ease;
+            white-space: nowrap;
+        }
+        
+        .signup-btn:hover {
+            background: linear-gradient(to right, #FF7700, #FF8C00);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 165, 0, 0.4);
+        }
+        
+        .signup-btn:active {
+            transform: translateY(0);
+        }
+        
+        .message {
+            margin-top: 20px;
+            font-size: 1rem;
+            height: 24px;
+            color: #FFA500;
+            font-weight: 500;
+        }
+        
+        /* Responsive Styles */
+        @media (max-width: 768px) {
+            .special-offer-section {
+                padding: 30px 15px;
+            }
+            
+            .offer-container {
+                padding: 40px 25px;
+            }
+            
+            .discount {
+                font-size: 4rem;
+            }
+            
+            .title {
+                font-size: 1.8rem;
+            }
+            
+            .description {
+                font-size: 1rem;
+            }
+            
+            .input-box {
+                flex-direction: column;
+                background: transparent;
+                gap: 15px;
+            }
+            
+            .email-input {
+                background: rgba(255, 255, 255, 0.9);
+                border-radius: 50px;
+                text-align: center;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .special-offer-section {
+                padding: 20px 10px;
+            }
+            
+            .offer-container {
+                padding: 30px 20px;
+            }
+            
+            .discount {
+                font-size: 3.2rem;
+            }
+            
+            .title {
+                font-size: 1.5rem;
+            }
+            
+            .description {
+                font-size: 0.9rem;
+            }
+            
+            .email-input, .signup-btn {
+                padding: 12px 20px;
+            }
+        }
+        
+        /* menue section */
+  body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  background: #ffffff; /* White background */
+  color: #000000;      /* Black text */
+}
+.section-title {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.section-title h4 {
+  text-transform: uppercase;
+  color: #c68b59;
+  letter-spacing: 3px;
+  margin-bottom: 10px;
+}
+
+.section-title h1 {
+  font-size: 36px;
+  font-weight: bold;
+}
+
+/* Row and Columns */
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 30px;
+  justify-content: center;
+}
+
+.col {
+  flex: 1;
+  min-width: 300px;
+}
+
+/* Menu Items */
+.menu-item {
+  display: flex;
+  align-items: center;
+  margin-bottom: 25px;
+}
+
+.img-box {
+  position: relative;
+  width: 80px;
+  height: 80px;
+  flex-shrink: 0;
+}
+
+.img-box img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.img-box .price {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  background: #c68b59;
+  color: #fff;
+  padding: 6px 12px;
+  border-radius: 50%;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.text-box {
+  margin-left: 20px;
+}
+
+.text-box h4 {
+  font-size: 20px;
+  margin: 0 0 5px;
+}
+
+.text-box p {
+  font-size: 14px;
+  color: #666;
+  margin: 0;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .row {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .col {
+    width: 100%;
+  }
+}
+
+    </style>
+</head>
+<body>
+    <!-- Header & Navigation -->
+    <header>
+        <div class="container nav-container">
+            <a href="#" class="logo">KOPPEE</a>
+            
+            <div class="hamburger" id="hamburger">
+                <i class="fas fa-bars"></i>
+            </div>
+            
+            <ul class="nav-menu" id="nav-menu">
+                <li class="nav-item">
+                    <a href="#" class="nav-link">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#about" class="nav-link">About</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#service" class="nav-link">Service</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#menu" class="nav-link">Menu</a>
+                </li>
+                <li class="nav-item dropdown">
+                    <a href="#pages" class="nav-link">Pages <i class="fas fa-chevron-down"></i></a>
+                    <ul class="dropdown-menu">
+                        <li class="dropdown-item"><a href="#reservation">Reservation</a></li>
+                        <li class="dropdown-item"><a href="#testimonial">Testimonial</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item">
+                    <a href="#contact" class="nav-link">Contact</a>
+                </li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <!-- Carousel -->
+        <div class="carousel">
+            <div class="carousel-inner">
+                <div class="carousel-item active"></div>
+                <div class="carousel-item"></div>
+                <div class="carousel-item"></div>
+            </div>
+            
+            <!-- Controls -->
+            <div class="carousel-control prev">
+                <i class="fas fa-chevron-left"></i>
+            </div>
+            <div class="carousel-control next">
+                <i class="fas fa-chevron-right"></i>
+            </div>
+            
+            <!-- Indicators -->
+            <div class="carousel-indicators">
+                <div class="indicator active" data-index="0"></div>
+                <div class="indicator" data-index="1"></div>
+                <div class="indicator" data-index="2"></div>
+            </div>
+        </div>
+        
+        <!-- Hero Content -->
+        <div class="hero-content">
+            <h3 class="subtitle">We Have Been Serving</h3>
+            <h1 class="title">COFFEE</h1>
+            <div class="since">
+                <div class="line"></div>
+                <div class="since-text">* SINCE 1950 *</div>
+                <div class="line"></div>
+            </div>
+        </div>
+    </section>
+
+     <!-- About Start -->
+   <section class="section">
+        <div class="container">
+            <h2 class="section-title">ABOUT US</h2>
+            <p class="section-subtitle">Serving Since 1950</p>
+            
+            <div class="about">
+                <div class="about-content">
+                    <div class="about-text text-left">
+                        <h3>Our Story</h3>
+                        <p>Esa had eos dake-wre wee, lovem safe slam sham. Swam amid sed vere halfminds and were very in all, and, hates of its dear on dui amed, or, normally, Amid sed dakes could have been extremely bad about.</p>
+                        <p>Esa had eos dake-wre wee, lovem safe slam sham. Swam amid sed vere halfminds and were very in all, and, hates of its dear on dui amed, or, normally, Amid sed dakes could have been extremely bad about.</p>
+                        <a href="#" class="learn-more-btn">Learn More</a>
+                    </div>
+                    
+                    <div class="about-image">
+                        <img src="./assets/about.png" alt="Coffee Image">
+                    </div>
+                    
+                    <div class="about-text text-right">
+                        <h3>Our Vision</h3>
+                        <p>Esa had eos dake-wre wee, lovem safe slam sham. Swam amid sed vere halfminds and were very in all, and, hates of its dear on dui amed, or, normally, Amid sed dakes could have been extremely bad about.</p>
+                        <p>Esa had eos dake-wre wee, lovem safe slam sham. Swam amid sed vere halfminds and were very in all, and, hates of its dear on dui amed, or, normally, Amid sed dakes could have been extremely bad about.</p>
+                        <a href="#" class="learn-more-btn">Learn More</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+               
+
+     <!-- Services Section -->
+    <section class="section services">
+        <!-- Decorative Images -->
+        <img src="https://cdn-icons-png.flaticon.com/512/924/924514.png" class="decorative-image deco-img-1" alt="Coffee Bean">
+        <img src="https://cdn-icons-png.flaticon.com/512/2935/2935413.png" class="decorative-image deco-img-2" alt="Coffee Cup">
+        <img src="https://cdn-icons-png.flaticon.com/512/284/284488.png" class="decorative-image deco-img-3" alt="Coffee Plant">
+        
+        <div class="container">
+            <h2 class="section-title">OUR SERVICES</h2>
+            <p class="section-subtitle">Fresh & Organic Beans</p>
+            
+            <div class="services-container">
+                <div class="service-item">
+                    <div class="service-icon">
+                        <i class="fas fa-truck"></i>
+                    </div>
+                    <div class="service-image">
+                        <img src="https://images.unsplash.com/photo-1578909196400-59f8f8156a05?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80" alt="Delivery Service">
+                    </div>
+                    <div class="service-content">
+                        <h3>Fastest Door Delivery</h3>
+                        <p>Sit lorem ipsum et diam elitr est dolor sed duo. Guberg sea et et lorem dolor sed est sit invidunt, dolore tempor diam ipsum takima erat tempor.</p>
+                    </div>
+                </div>
+                
+                <div class="service-item">
+                    <div class="service-icon">
+                        <i class="fas fa-coffee"></i>
+                    </div>
+                    <div class="service-image">
+                        <img src="https://images.unsplash.com/photo-1544787219-7f47ccb76574?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80" alt="Coffee Beans">
+                    </div>
+                    <div class="service-content">
+                        <h3>Fresh Coffee Beans</h3>
+                        <p>Sit lorem ipsum et diam elitr est dolor sed duo. Guberg sea et et lorem dolor sed est sit invidunt, dolore tempor diam ipsum takima erat tempor.</p>
+                    </div>
+                </div>
+                
+                <div class="service-item">
+                    <div class="service-icon">
+                        <i class="fas fa-award"></i>
+                    </div>
+                    <div class="service-image">
+                        <img src="https://images.unsplash.com/photo-1511537190424-bbbab87ac5eb?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80" alt="Quality Coffee">
+                    </div>
+                    <div class="service-content">
+                        <h3>Best Quality Coffee</h3>
+                        <p>Sit lorem ipsum et diam elitr est dolor sed duo. Guberg sea et et lorem dolor sed est sit invidunt, dolore tempor diam ipsum takima erat tempor.</p>
+                    </div>
+                </div>
+                
+                <div class="service-item">
+                    <div class="service-icon">
+                        <i class="fas fa-calendar-check"></i>
+                    </div>
+                    <div class="service-image">
+                        <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80" alt="Table Booking">
+                    </div>
+                    <div class="service-content">
+                        <h3>Online Table Booking</h3>
+                        <p>Sit lorem ipsum et diam elitr est dolor sed duo. Guberg sea et et lorem dolor sed est sit invidunt, dolore tempor diam ipsum takima erat tempor.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Floating Arrow Box -->
+        <div class="floating-arrow-box">
+            <div class="arrow up-arrow" onclick="scrollToTop()">
+                <i class="fas fa-arrow-up"></i>
+            </div>
+            
+            <div class="divider"></div>
+            
+            <div class="arrow down-arrow" onclick="scrollToBottom()">
+                <i class="fas fa-arrow-down"></i>
+            </div>
+        </div>
+    </section>
+    <!--  %50 percent off -->
+    <section class="special-offer-section">
+        <div class="offer-container">
+            <div class="offer-content">
+                <div class="discount">50% OFF</div>
+                <h2 class="title">Sunday Special Offer</h2>
+                <p class="description">Only for Sunday from 1st Jan to 30th Jan 2045</p>
+                
+                <form class="offer-form" id="offerForm">
+                    <div class="input-box">
+                        <input type="email" class="email-input" placeholder="Your Email" required>
+                        <button type="submit" class="signup-btn">Sign Up</button>
+                    </div>
+                </form>
+                
+                <div class="message" id="message"></div>
+            </div>
+        </div>
+    </section>
+
+
+    
+     <!-- menue -->
+      <!-- Menu Start -->
+  <section class="menu-section">
+    <div class="container">
+      <div class="section-title">
+        <h4>MENU & PRICING</h4>
+        <h1>Competitive Pricing</h1>
+      </div>
+
+      <div class="row">
+        <!-- Hot Coffee -->
+        <div class="col">
+          <h2>Hot Coffee</h2>
+          <div class="menu-item">
+            <div class="img-box">
+              <img src="./assets/menu-1.jpg" alt="Black Coffee">
+              <span class="price">$5</span>
+            </div>
+            <div class="text-box">
+              <h4>Black Coffee</h4>
+              <p>Sit lorem ipsum et diam elitr est dolor sed duo guberg sea et et lorem dolor</p>
+            </div>
+          </div>
+
+          <div class="menu-item">
+            <div class="img-box">
+              <img src="./assets/menu-2.jpg" alt="Chocolate Coffee">
+              <span class="price">$7</span>
+            </div>
+            <div class="text-box">
+              <h4>Chocolate Coffee</h4>
+              <p>Sit lorem ipsum et diam elitr est dolor sed duo guberg sea et et lorem dolor</p>
+            </div>
+          </div>
+
+          <div class="menu-item">
+            <div class="img-box">
+              <img src="./assets/menu-3.jpg" alt="Coffee With Milk">
+              <span class="price">$9</span>
+            </div>
+            <div class="text-box">
+              <h4>Coffee With Milk</h4>
+              <p>Sit lorem ipsum et diam elitr est dolor sed duo guberg sea et et lorem dolor</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Cold Coffee -->
+        <div class="col">
+          <h2>Cold Coffee</h2>
+          <div class="menu-item">
+            <div class="img-box">
+              <img src="./assets/menu-1.jpg" alt="Black Coffee">
+              <span class="price">$5</span>
+            </div>
+            <div class="text-box">
+              <h4>Black Coffee</h4>
+              <p>Sit lorem ipsum et diam elitr est dolor sed duo guberg sea et et lorem dolor</p>
+            </div>
+          </div>
+
+          <div class="menu-item">
+            <div class="img-box">
+              <img src="./assets/menu-2.jpg" alt="Chocolate Coffee">
+              <span class="price">$7</span>
+            </div>
+            <div class="text-box">
+              <h4>Chocolate Coffee</h4>
+              <p>Sit lorem ipsum et diam elitr est dolor sed duo guberg sea et et lorem dolor</p>
+            </div>
+          </div>
+
+          <div class="menu-item">
+            <div class="img-box">
+              <img src="./assets/menu-3.jpg" alt="Coffee With Milk">
+              <span class="price">$9</span>
+            </div>
+            <div class="text-box">
+              <h4>Coffee With Milk</h4>
+              <p>Sit lorem ipsum et diam elitr est dolor sed duo guberg sea et et lorem dolor</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- Menu End -->
+    
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <a href="#" class="logo">KOPPEE</a>
+            <p class="footer-text">&copy; 2023 KOPPEE Coffee Shop. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Navigation Toggle
+        const hamburger = document.getElementById('hamburger');
+        const navMenu = document.getElementById('nav-menu');
+        
+        hamburger.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+            hamburger.innerHTML = navMenu.classList.contains('active') 
+                ? '<i class="fas fa-times"></i>' 
+                : '<i class="fas fa-bars"></i>';
+        });
+        
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('active');
+                hamburger.innerHTML = '<i class="fas fa-bars"></i>';
+            });
+        });
+        
+        // Dropdown functionality for mobile
+        const dropdowns = document.querySelectorAll('.dropdown');
+        
+        dropdowns.forEach(dropdown => {
+            dropdown.addEventListener('click', (e) => {
+                if (window.innerWidth < 769) {
+                    e.preventDefault();
+                    dropdown.classList.toggle('active');
+                }
+            });
+        });
+
+        // Hero section script
+        document.addEventListener('DOMContentLoaded', function() {
+            const items = document.querySelectorAll('.carousel-item');
+            const indicators = document.querySelectorAll('.indicator');
+            const prevBtn = document.querySelector('.prev');
+            const nextBtn = document.querySelector('.next');
+            let currentIndex = 0;
+            let autoSlideInterval;
+            
+            // Function to update carousel
+            function updateCarousel() {
+                // Remove active class from all items and indicators
+                items.forEach(item => item.classList.remove('active'));
+                indicators.forEach(indicator => indicator.classList.remove('active'));
+                
+                // Add active class to current item and indicator
+                items[currentIndex].classList.add('active');
+                indicators[currentIndex].classList.add('active');
+            }
+            
+            // Function to go to next slide
+            function nextSlide() {
+                currentIndex = (currentIndex + 1) % items.length;
+                updateCarousel();
+            }
+            
+            // Function to go to previous slide
+            function prevSlide() {
+                currentIndex = (currentIndex - 1 + items.length) % items.length;
+                updateCarousel();
+            }
+            
+            // Set up auto-sliding
+            function startAutoSlide() {
+                autoSlideInterval = setInterval(nextSlide, 5000);
+            }
+            
+            // Stop auto-sliding when user interacts with carousel
+            function stopAutoSlide() {
+                clearInterval(autoSlideInterval);
+            }
+            
+            // Event listeners for controls
+            nextBtn.addEventListener('click', () => {
+                stopAutoSlide();
+                nextSlide();
+                startAutoSlide();
+            });
+            
+            prevBtn.addEventListener('click', () => {
+                stopAutoSlide();
+                prevSlide();
+                startAutoSlide();
+            });
+            
+            // Event listeners for indicators
+            indicators.forEach(indicator => {
+                indicator.addEventListener('click', function() {
+                    stopAutoSlide();
+                    currentIndex = parseInt(this.getAttribute('data-index'));
+                    updateCarousel();
+                    startAutoSlide();
+                });
+            });
+            
+            // Start auto-sliding
+            startAutoSlide();
+            
+            // Pause auto-sliding when mouse is over carousel
+            const carousel = document.querySelector('.carousel');
+            carousel.addEventListener('mouseenter', stopAutoSlide);
+            carousel.addEventListener('mouseleave', startAutoSlide);
+        });
+
+        // about section script
+          // Add functionality to Learn More buttons
+        document.querySelectorAll('.learn-more-btn').forEach(button => {
+            button.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                // Change button color on click
+                this.style.backgroundColor = '#FFCC80';
+                this.style.color = '#8B4513';
+                
+                // Simulate page navigation after a brief delay
+                setTimeout(() => {
+                    alert('Navigating to the next page...');
+                    // In a real implementation, you would use:
+                    // window.location.href = 'next-page.html';
+                }, 500);
+            });
+        });
+
+        // services
+         function scrollToTop() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        }
+        
+        function scrollToBottom() {
+            window.scrollTo({
+                top: document.body.scrollHeight,
+                behavior: 'smooth'
+            });
+        }
+        
+        // Optional: Change arrow opacity based on scroll position
+        window.addEventListener('scroll', function() {
+            const upArrow = document.querySelector('.up-arrow');
+            const downArrow = document.querySelector('.down-arrow');
+            
+            if (window.scrollY < 50) {
+                upArrow.style.opacity = '0.5';
+            } else {
+                upArrow.style.opacity = '1';
+            }
+            
+            if (window.scrollY > document.body.scrollHeight - window.innerHeight - 50) {
+                downArrow.style.opacity = '0.5';
+            } else {
+                downArrow.style.opacity = '1';
+            }
+        });
+
+        // %50 percent off
+          document.getElementById('offerForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const emailInput = this.querySelector('input[type="email"]');
+            const messageDiv = document.getElementById('message');
+            
+            // Simple email validation
+            const email = emailInput.value.trim();
+            const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            
+            if (!emailPattern.test(email)) {
+                messageDiv.textContent = 'Please enter a valid email address.';
+                messageDiv.style.color = '#ff4757';
+                return;
+            }
+            
+            // Simulate form submission
+            messageDiv.textContent = 'Thank you for signing up! Check your email for details.';
+            messageDiv.style.color = '#4CAF50';
+            
+            // Reset form
+            emailInput.value = '';
+            
+            // Clear message after 5 seconds
+            setTimeout(() => {
+                messageDiv.textContent = '';
+            }, 5000);
+        });
+    </script>
+</body>
+</html>
