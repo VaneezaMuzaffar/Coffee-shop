@@ -14,8 +14,8 @@
         }
 
         body {
-            background-color: #0f172a;
-            color: #fff;
+            background-color: #fafbfc;
+            color: #030303;
             line-height: 1.6;
         }
 
@@ -28,7 +28,7 @@
 
         /* Header and Navigation */
         header {
-            background-color: rgba(15, 23, 42, 0.95);
+            background-color: rgb(199, 161, 126);
             padding: 20px 0;
             position: fixed;
             width: 100%;
@@ -69,7 +69,7 @@
         }
 
         .nav-link:hover {
-            color: #ff7a00;
+            color: #111111;
         }
 
         .dropdown {
@@ -972,105 +972,904 @@
                 padding: 12px 20px;
             }
         }
+          .menu-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
         
-        /* menue section */
-  body {
-  font-family: Arial, sans-serif;
-  margin: 0;
-  padding: 0;
-  background: #ffffff; /* White background */
-  color: #000000;      /* Black text */
+        .menu-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        
+        .menu-subtitle {
+            text-transform: uppercase;
+            color: #c68b59;
+            letter-spacing: 3px;
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+        
+        .menu-title {
+            font-size: 36px;
+            font-weight: bold;
+            color: #333;
+        }
+        
+        .menu-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 40px;
+        }
+        
+        .menu-column {
+            flex: 1;
+            min-width: 300px;
+            max-width: 500px;
+        }
+        
+        .column-title {
+            font-size: 24px;
+            margin-bottom: 30px;
+            color: #333;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #c68b59;
+        }
+        
+        .menu-list {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+        
+        .menu-list-item {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            padding: 15px;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+        
+        .menu-list-item:hover {
+            background-color: #f9f3f0;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .item-image {
+            position: relative;
+            width: 80px;
+            height: 80px;
+            flex-shrink: 0;
+        }
+        
+        .item-image img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #c68b59;
+        }
+        
+        .item-price {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: #c68b59;
+            color: #fff;
+            padding: 6px 12px;
+            border-radius: 50%;
+            font-size: 14px;
+            font-weight: bold;
+            box-shadow: 0 3px 6px rgba(0, 0, 0, 0.2);
+        }
+        
+        .item-details {
+            flex: 1;
+        }
+        
+        .item-name {
+            font-size: 20px;
+            margin: 0 0 8px;
+            color: #333;
+        }
+        
+        .item-description {
+            font-size: 14px;
+            color: #666;
+            margin: 0;
+            line-height: 1.5;
+        }
+        
+        /* Responsive Styles */
+        @media (max-width: 768px) {
+            .menu-row {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .menu-column {
+                width: 100%;
+            }
+            
+            .menu-header {
+                margin-bottom: 40px;
+            }
+            
+            .menu-title {
+                font-size: 28px;
+            }
+            
+            .column-title {
+                font-size: 22px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .menu-container {
+                padding: 30px 15px;
+            }
+            
+            .menu-list-item {
+                flex-direction: column;
+                text-align: center;
+                gap: 15px;
+            }
+            
+            .item-image {
+                margin: 0 auto;
+            }
+            
+            .menu-subtitle {
+                font-size: 16px;
+            }
+            
+            .menu-title {
+                font-size: 24px;
+            }
+            
+            .column-title {
+                font-size: 20px;
+                text-align: center;
+            }
+        }
+           /* Reservation Section */
+
+            .reservation-section {
+            width: 100%;
+            padding: 80px 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .reservation-container {
+            width: 100%;
+            max-width: 1200px;
+            background: #fff;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+            display: flex;
+            flex-wrap: wrap;
+        }
+        
+        .offer-section {
+            flex: 1;
+            min-width: 300px;
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), 
+                        url('./assets/coffee\ beans.jpg');
+            background-size: cover;
+            background-position: center;
+            padding: 60px 40px;
+            color: #fff;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        .discount-badge {
+            font-size: 3.5rem;
+            font-weight: 800;
+            color: #FFA500;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.3);
+        }
+        
+        .offer-title {
+            font-size: 2rem;
+            font-weight: 600;
+            margin-bottom: 30px;
+            color: #FFFFFF;
+        }
+        
+        .offer-description {
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+            color: #DDD;
+            line-height: 1.6;
+        }
+        
+        .features-list {
+            list-style: none;
+            margin-bottom: 40px;
+        }
+        
+        .features-list li {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            font-size: 1rem;
+            color: #FFF;
+        }
+        
+        .features-list li i {
+            color: #FFA500;
+            margin-right: 10px;
+            font-size: 1.2rem;
+        }
+        
+        .form-section {
+            flex: 1;
+            min-width: 300px;
+            padding: 60px 40px;
+            background: #fff;
+        }
+        
+        .form-title {
+            font-size: 2rem;
+            font-weight: 600;
+            margin-bottom: 30px;
+            color: #333;
+            text-align: center;
+        }
+        
+        .reservation-form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .form-group label {
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #555;
+        }
+        
+        .form-input {
+            padding: 15px 20px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .form-input:focus {
+            outline: none;
+            border-color: #FFA500;
+            box-shadow: 0 0 0 3px rgba(255, 165, 0, 0.2);
+        }
+        
+        .form-input:hover {
+            border-color: #c68b59;
+        }
+        
+        .book-btn {
+            padding: 16px;
+            border: none;
+            border-radius: 8px;
+            background: linear-gradient(to right, #FF8C00, #FFA500);
+            color: white;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+        }
+        
+        .book-btn:hover {
+            background: linear-gradient(to right, #FF7700, #FF8C00);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(255, 165, 0, 0.4);
+        }
+        
+        .book-btn:active {
+            transform: translateY(0);
+        }
+        
+        .message {
+            margin-top: 20px;
+            font-size: 1rem;
+            height: 24px;
+            text-align: center;
+            color: #ff4757;
+            font-weight: 500;
+        }
+        
+        /* Popup Modal */
+        .popup-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .popup-content {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            max-width: 400px;
+            width: 90%;
+            animation: popIn 0.5s ease;
+        }
+        
+        @keyframes popIn {
+            0% { transform: scale(0.8); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        
+        .popup-icon {
+            font-size: 60px;
+            color: #4CAF50;
+            margin-bottom: 20px;
+        }
+        
+        .popup-title {
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #333;
+        }
+        
+        .popup-message {
+            font-size: 18px;
+            color: #666;
+            margin-bottom: 25px;
+        }
+        
+        .popup-btn {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 50px;
+            background: linear-gradient(to right, #FF8C00, #FFA500);
+            color: white;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .popup-btn:hover {
+            background: linear-gradient(to right, #FF7700, #FF8C00);
+            transform: translateY(-2px);
+        }
+        
+        /* Responsive Styles */
+        @media (max-width: 768px) {
+            .reservation-section {
+                padding: 60px 15px;
+            }
+            
+            .reservation-container {
+                flex-direction: column;
+            }
+            
+            .offer-section, .form-section {
+                padding: 40px 25px;
+            }
+            
+            .discount-badge {
+                font-size: 3rem;
+            }
+            
+            .offer-title {
+                font-size: 1.8rem;
+            }
+            
+            .form-title {
+                font-size: 1.8rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .reservation-section {
+                padding: 40px 10px;
+            }
+            
+            .offer-section, .form-section {
+                padding: 30px 20px;
+            }
+            
+            .discount-badge {
+                font-size: 2.5rem;
+            }
+            
+            .offer-title, .form-title {
+                font-size: 1.5rem;
+            }
+            
+            .offer-description {
+                font-size: 1rem;
+            }
+            
+            .form-input {
+                padding: 12px 15px;
+            }
+            
+            .popup-content {
+                padding: 30px 20px;
+            }
+            
+            .popup-icon {
+                font-size: 50px;
+            }
+            
+            .popup-title {
+                font-size: 20px;
+            }
+            
+            .popup-message {
+                font-size: 16px;
+            }
+        }   
+
+        /* testimonial section */
+        
+/* === Container === */
+.tstm-container {
+  max-width: 1200px;     /* Limit max width */
+  width: 100%;           /* Take full available width */
+  padding: 60px 20px;    /* Spacing inside */
+  margin: 0 auto;        /* This centers it horizontally */
+  position: relative;
 }
-.section-title {
+
+/* === Header Section === */
+.tstm-header {
   text-align: center;
-  margin-bottom: 40px;
+  margin-bottom: 30px;
 }
 
-.section-title h4 {
+.tstm-subtitle {
+  font-size: 1.2rem;
+  color: #c68b59;                     /* Brownish-gold color */
   text-transform: uppercase;
-  color: #c68b59;
   letter-spacing: 3px;
-  margin-bottom: 10px;
 }
 
-.section-title h1 {
-  font-size: 36px;
-  font-weight: bold;
+.tstm-title {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #333;
+  margin-top: 10px;
 }
 
-/* Row and Columns */
-.row {
+/* === Carousel === */
+.tstm-carousel {
+  position: relative;
+  overflow: hidden;                   /* Hide overflow when sliding */
+}
+
+.tstm-track {
   display: flex;
-  flex-wrap: wrap;
-  gap: 30px;
-  justify-content: center;
+  transition: transform 0.6s ease-in-out;
 }
 
-.col {
-  flex: 1;
-  min-width: 300px;
+/* Each Testimonial Card Wrapper */
+.tstm-item {
+  flex: 0 0 33.333%;                  /* 3 items per row on desktop */
+  padding: 0 15px;                    /* Space between items */
+  box-sizing: border-box;
 }
 
-/* Menu Items */
-.menu-item {
+/* === Testimonial Card === */
+.tstm-card {
+  background: #fff;
+  border-radius: 15px;
+  padding: 25px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+  position: relative;
+}
+
+/* Decorative Quote Icon */
+.tstm-card::before {
+  content: '"';
+  position: absolute;
+  top: 10px;
+  left: 15px;
+  font-size: 50px;
+  color: #c68b59;
+  opacity: 0.2;
+}
+
+/* Testimonial Text */
+.tstm-text {
+  font-style: italic;
+  color: #555;
+  margin-bottom: 15px;
+}
+
+/* === Author Info === */
+.tstm-author {
   display: flex;
   align-items: center;
-  margin-bottom: 25px;
 }
 
-.img-box {
-  position: relative;
-  width: 80px;
-  height: 80px;
-  flex-shrink: 0;
+.tstm-author-img {
+  width: 55px;
+  height: 55px;
+  border-radius: 50%;                 /* Round image */
+  overflow: hidden;
+  margin-right: 12px;
+  border: 3px solid #c68b59;
 }
 
-.img-box img {
+.tstm-author-img img {
   width: 100%;
   height: 100%;
-  border-radius: 50%;
   object-fit: cover;
 }
 
-.img-box .price {
+.tstm-author-name {
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.tstm-author-role {
+  font-size: 0.9rem;
+  color: #c68b59;
+}
+
+/* === Controls (Arrows) === */
+.tstm-control {
   position: absolute;
-  top: -8px;
-  right: -8px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: #fff;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+  z-index: 10;
+  transition: 0.3s;
+}
+
+.tstm-control:hover {
   background: #c68b59;
   color: #fff;
-  padding: 6px 12px;
+}
+
+.tstm-control.prev {
+  left: 10px;
+}
+
+.tstm-control.next {
+  right: 10px;
+}
+
+/* === Dots (Indicators) === */
+.tstm-dots {
+  display: flex;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+.tstm-dot {
+  width: 10px;
+  height: 10px;
+  background: #ccc;
   border-radius: 50%;
-  font-size: 14px;
-  font-weight: bold;
+  margin: 0 6px;
+  cursor: pointer;
+  transition: 0.3s;
 }
 
-.text-box {
-  margin-left: 20px;
+.tstm-dot.active {
+  background: #c68b59;
+  transform: scale(1.2);
 }
 
-.text-box h4 {
-  font-size: 20px;
-  margin: 0 0 5px;
-}
-
-.text-box p {
-  font-size: 14px;
-  color: #666;
-  margin: 0;
-}
-
-/* Responsive */
-@media (max-width: 768px) {
-  .row {
-    flex-direction: column;
-    align-items: center;
-  }
-
-  .col {
-    width: 100%;
+/* === Responsive Breakpoints === */
+@media (max-width: 992px) {
+  .tstm-item {
+    flex: 0 0 50%;                     /* Show 2 items per row */
   }
 }
 
+@media (max-width: 600px) {
+  .tstm-item {
+    flex: 0 0 100%;                    /* Show 1 item per row */
+  }
+}
+
+/* footer */
+        .main-content {
+            flex: 1;
+            padding: 40px 20px;
+            text-align: center;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        .main-content h1 {
+            font-size: 2.8rem;
+            margin-bottom: 20px;
+            color: #d8a868;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        .main-content p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .coffee-types {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-top: 40px;
+        }
+        
+        .coffee-card {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 20px;
+            width: 220px;
+            text-align: center;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .coffee-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .coffee-card i {
+            font-size: 2.5rem;
+            color: #d8a868;
+            margin-bottom: 15px;
+        }
+        
+        .coffee-card h3 {
+            color: #d8a868;
+            margin-bottom: 10px;
+        }
+        
+        /* Footer Section */
+        .footer-section {
+            background: linear-gradient(rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.8)), 
+                        url('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            color: #f8f1e5;
+            padding: 60px 0 20px;
+        }
+        
+        .footer-overlay {
+            background-color: rgba(44, 33, 25, 0.85);
+            padding: 60px 0 20px;
+        }
+        
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        
+        .footer-column {
+            margin-bottom: 30px;
+        }
+        
+        .footer-column h3 {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+            color: #d8a868;
+        }
+        
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 50px;
+            height: 2px;
+            background-color: #d8a868;
+        }
+        
+        .contact-info p {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: flex-start;
+        }
+        
+        .contact-info i {
+            margin-right: 10px;
+            color: #d8a868;
+            min-width: 20px;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: #5c4b37;
+            color: #f8f1e5;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+        
+        .social-links a:hover {
+            background-color: #d8a868;
+            color: #3e2e1f;
+            transform: translateY(-3px);
+        }
+        
+        .opening-hours p {
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            max-width: 250px;
+        }
+        
+        .opening-hours .days {
+            font-weight: 600;
+            color: #d8a868;
+        }
+        
+        .opening-hours .hours {
+            color: #e6d5bd;
+        }
+        
+        .newsletter p {
+            margin-bottom: 20px;
+            color: #e6d5bd;
+        }
+        
+        .newsletter-form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .newsletter-form input {
+            padding: 12px 15px;
+            border: none;
+            border-radius: 4px;
+            background-color: #5c4b37;
+            color: #f8f1e5;
+        }
+        
+        .newsletter-form input::placeholder {
+            color: #b8a58f;
+        }
+        
+        .newsletter-form button {
+            padding: 12px 15px;
+            border: none;
+            border-radius: 4px;
+            background-color: #d8a868;
+            color: #3e2e1f;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        
+        .newsletter-form button:hover {
+            background-color: #c6975a;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            margin-top: 30px;
+            border-top: 1px solid #5c4b37;
+            grid-column: 1 / -1;
+            color: #b8a58f;
+        }
+        
+        .copyright a {
+            color: #d8a868;
+            text-decoration: none;
+        }
+        
+        .copyright a:hover {
+            text-decoration: underline;
+        }
+        
+        /* Responsive Styles */
+        @media (max-width: 768px) {
+            .footer-container {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .footer-column {
+                margin-bottom: 20px;
+            }
+            
+            .footer-column h3 {
+                font-size: 1.3rem;
+            }
+            
+            .social-links {
+                justify-content: center;
+            }
+            
+            .coffee-types {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .footer-section {
+                padding: 40px 0 20px;
+            }
+            
+            .footer-column h3 {
+                font-size: 1.2rem;
+            }
+            
+            .newsletter-form {
+                flex-direction: column;
+            }
+            
+            .opening-hours p {
+                flex-direction: column;
+            }
+            
+            .opening-hours .hours {
+                margin-left: 30px;
+            }
+            
+            .main-content h1 {
+                font-size: 2.2rem;
+            }
+            
+            .main-content p {
+                font-size: 1rem;
+            }
+        }
+          
     </style>
 </head>
 <body>
@@ -1085,26 +1884,26 @@
             
             <ul class="nav-menu" id="nav-menu">
                 <li class="nav-item">
-                    <a href="#" class="nav-link">Home</a>
+                    <a href="./index.html" class="nav-link">Home</a>
                 </li>
                 <li class="nav-item">
-                    <a href="#about" class="nav-link">About</a>
+                    <a href="./About.html" class="nav-link">About</a>
                 </li>
                 <li class="nav-item">
-                    <a href="#service" class="nav-link">Service</a>
+                    <a href="./Service.html" class="nav-link">Service</a>
                 </li>
                 <li class="nav-item">
-                    <a href="#menu" class="nav-link">Menu</a>
+                    <a href="./Menu.html" class="nav-link">Menu</a>
                 </li>
                 <li class="nav-item dropdown">
                     <a href="#pages" class="nav-link">Pages <i class="fas fa-chevron-down"></i></a>
                     <ul class="dropdown-menu">
-                        <li class="dropdown-item"><a href="#reservation">Reservation</a></li>
-                        <li class="dropdown-item"><a href="#testimonial">Testimonial</a></li>
+                        <li class="dropdown-item"><a href="./Reservation.html">Reservation</a></li>
+                        <li class="dropdown-item"><a href="./Testimonial.html">Testimonial</a></li>
                     </ul>
                 </li>
                 <li class="nav-item">
-                    <a href="#contact" class="nav-link">Contact</a>
+                    <a href="./Contact.html" class="nav-link">Contact</a>
                 </li>
             </ul>
         </div>
@@ -1281,100 +2080,304 @@
 
     
      <!-- menue -->
-      <!-- Menu Start -->
-  <section class="menu-section">
-    <div class="container">
-      <div class="section-title">
-        <h4>MENU & PRICING</h4>
-        <h1>Competitive Pricing</h1>
-      </div>
+    <!-- Menu Section -->
+    <section class="menu-container">
+        <div class="menu-header">
+            <h4 class="menu-subtitle">MENU & PRICING</h4>
+            <h1 class="menu-title">Competitive Pricing</h1>
+        </div>
 
-      <div class="row">
-        <!-- Hot Coffee -->
-        <div class="col">
-          <h2>Hot Coffee</h2>
-          <div class="menu-item">
-            <div class="img-box">
-              <img src="./assets/menu-1.jpg" alt="Black Coffee">
-              <span class="price">$5</span>
-            </div>
-            <div class="text-box">
-              <h4>Black Coffee</h4>
-              <p>Sit lorem ipsum et diam elitr est dolor sed duo guberg sea et et lorem dolor</p>
-            </div>
-          </div>
+        <div class="menu-row">
+            <!-- Hot Coffee -->
+            <div class="menu-column">
+                <h2 class="column-title">Hot Coffee</h2>
+                <div class="menu-list">
+                    <div class="menu-list-item">
+                        <div class="item-image">
+                            <img src="https://images.unsplash.com/photo-1544787219-7f47ccb76574?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=200&q=80" alt="Black Coffee">
+                            <span class="item-price">$5</span>
+                        </div>
+                        <div class="item-details">
+                            <h4 class="item-name">Black Coffee</h4>
+                            <p class="item-description">Sit lorem ipsum et diam elitr est dolor sed duo guberg sea</p>
+                        </div>
+                    </div>
 
-          <div class="menu-item">
-            <div class="img-box">
-              <img src="./assets/menu-2.jpg" alt="Chocolate Coffee">
-              <span class="price">$7</span>
-            </div>
-            <div class="text-box">
-              <h4>Chocolate Coffee</h4>
-              <p>Sit lorem ipsum et diam elitr est dolor sed duo guberg sea et et lorem dolor</p>
-            </div>
-          </div>
+                    <div class="menu-list-item">
+                        <div class="item-image">
+                            <img src="https://images.unsplash.com/photo-1568649929103-28ffbefaca1e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=200&q=80" alt="Chocolate Coffee">
+                            <span class="item-price">$7</span>
+                        </div>
+                        <div class="item-details">
+                            <h4 class="item-name">Chocolate Coffee</h4>
+                            <p class="item-description">Sit lorem ipsum et diam elitr est dolor sed duo guberg sea</p>
+                        </div>
+                    </div>
 
-          <div class="menu-item">
-            <div class="img-box">
-              <img src="./assets/menu-3.jpg" alt="Coffee With Milk">
-              <span class="price">$9</span>
+                    <div class="menu-list-item">
+                        <div class="item-image">
+                            <img src="./assets/menu-3.jpg">
+                            <span class="item-price">$9</span>
+                        </div>
+                        <div class="item-details">
+                            <h4 class="item-name">Coffee With Milk</h4>
+                            <p class="item-description">Sit lorem ipsum et diam elitr est dolor sed duo guberg sea</p>
+                        </div>
+                    </div>
+                </div>
             </div>
-            <div class="text-box">
-              <h4>Coffee With Milk</h4>
-              <p>Sit lorem ipsum et diam elitr est dolor sed duo guberg sea et et lorem dolor</p>
+
+            <!-- Cold Coffee -->
+            <div class="menu-column">
+                <h2 class="column-title">Cold Coffee</h2>
+                <div class="menu-list">
+                    <div class="menu-list-item">
+                        <div class="item-image">
+                            <img src="https://images.unsplash.com/photo-1572442388796-11668a67e53d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=200&q=80" alt="Iced Black Coffee">
+                            <span class="item-price">$5</span>
+                        </div>
+                        <div class="item-details">
+                            <h4 class="item-name">Iced Black Coffee</h4>
+                            <p class="item-description">Sit lorem ipsum et diam elitr est dolor sed duo guberg sea</p>
+                        </div>
+                    </div>
+
+                    <div class="menu-list-item">
+                        <div class="item-image">
+                            <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=200&q=80" alt="Iced Chocolate Coffee">
+                            <span class="item-price">$7</span>
+                        </div>
+                        <div class="item-details">
+                            <h4 class="item-name">Iced Chocolate Coffee</h4>
+                            <p class="item-description">Sit lorem ipsum et diam elitr est dolor sed duo guberg sea</p>
+                        </div>
+                    </div>
+
+                    <div class="menu-list-item">
+                        <div class="item-image">
+                            <img src="./assets/menu-2.jpg" alt="Iced Coffee With Milk">
+                            <span class="item-price">$9</span>
+                        </div>
+                        <div class="item-details">
+                            <h4 class="item-name">Iced Coffee With Milk</h4>
+                            <p class="item-description">Sit lorem ipsum et diam elitr est dolor sed duo guberg sea</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+  <!-- Menu End -->
+    <!-- Reservation Section -->
+    <section class="reservation-section">
+        <div class="reservation-container">
+            <div class="offer-section">
+                <div class="discount-badge">30% OFF</div>
+                <h2 class="offer-title">For Online Reservation</h2>
+                <p class="offer-description">Lorem justo clita erat lorem labore ea, justo dolor lorem ipsum ut sed eos, ipsum et dolor kasd sit ea justo. Erat justo sed sed diam. Ea et erat ut sed diam sea</p>
+                
+                <ul class="features-list">
+                    <li><i class="fas fa-check-circle"></i> Lorem ipsum dolor sit amet</li>
+                    <li><i class="fas fa-check-circle"></i> Lorem ipsum dolor sit amet</li>
+                    <li><i class="fas fa-check-circle"></i> Lorem ipsum dolor sit amet</li>
+                </ul>
+            </div>
+            
+            <div class="form-section">
+                <h2 class="form-title">Book Your Table</h2>
+                
+                <form class="reservation-form" id="reservationForm">
+                    <div class="form-group">
+                        <label for="name">Name</label>
+                        <input type="text" id="name" class="form-input" placeholder="Your Name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" class="form-input" placeholder="Your Email" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="date">Date</label>
+                        <input type="date" id="date" class="form-input" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="time">Time</label>
+                        <input type="time" id="time" class="form-input" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="persons">Person</label>
+                        <select id="persons" class="form-input" required>
+                            <option value="">Select Number of Persons</option>
+                            <option value="1">1 Person</option>
+                            <option value="2">2 Persons</option>
+                            <option value="3">3 Persons</option>
+                            <option value="4">4 Persons</option>
+                            <option value="5">5+ Persons</option>
+                        </select>
+                    </div>
+                    
+                    <button type="submit" class="book-btn">Book Now</button>
+                    
+                    <div class="message" id="message"></div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Popup Modal -->
+    <div class="popup-modal" id="popupModal">
+        <div class="popup-content">
+            <div class="popup-icon">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <h2 class="popup-title">Success!</h2>
+            <p class="popup-message">Reservation booked successfully!</p>
+            <button class="popup-btn" id="closePopup">OK</button>
+        </div>
+    </div>
+
+        <!-- Testimonial Section -->
+           <section class="tstm-container">
+    <div class="tstm-header">
+      <h4 class="tstm-subtitle">Testimonial</h4>
+      <h2 class="tstm-title">What Clients Say</h2>
+    </div>
+
+    <div class="tstm-carousel">
+      <div class="tstm-control prev"><i class="fas fa-chevron-left"></i></div>
+      <div class="tstm-track">
+        <!-- Items will be cloned dynamically -->
+        <div class="tstm-item">
+          <div class="tstm-card">
+            <p class="tstm-text">Amazing service! Highly recommend for anyone looking for quality.</p>
+            <div class="tstm-author">
+              <div class="tstm-author-img"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200"></div>
+              <div><h4 class="tstm-author-name">John Doe</h4><p class="tstm-author-role">Software Engineer</p></div>
             </div>
           </div>
         </div>
-
-        <!-- Cold Coffee -->
-        <div class="col">
-          <h2>Cold Coffee</h2>
-          <div class="menu-item">
-            <div class="img-box">
-              <img src="./assets/menu-1.jpg" alt="Black Coffee">
-              <span class="price">$5</span>
-            </div>
-            <div class="text-box">
-              <h4>Black Coffee</h4>
-              <p>Sit lorem ipsum et diam elitr est dolor sed duo guberg sea et et lorem dolor</p>
+        <div class="tstm-item">
+          <div class="tstm-card">
+            <p class="tstm-text">Professional team, great support, and always on time.</p>
+            <div class="tstm-author">
+              <div class="tstm-author-img"><img src="https://images.unsplash.com/photo-1552058544-f2b08422138a?w=200"></div>
+              <div><h4 class="tstm-author-name">Jane Smith</h4><p class="tstm-author-role">Marketing Director</p></div>
             </div>
           </div>
-
-          <div class="menu-item">
-            <div class="img-box">
-              <img src="./assets/menu-2.jpg" alt="Chocolate Coffee">
-              <span class="price">$7</span>
-            </div>
-            <div class="text-box">
-              <h4>Chocolate Coffee</h4>
-              <p>Sit lorem ipsum et diam elitr est dolor sed duo guberg sea et et lorem dolor</p>
+        </div>
+        <div class="tstm-item">
+          <div class="tstm-card">
+            <p class="tstm-text">They helped us grow our business with innovative solutions.</p>
+            <div class="tstm-author">
+              <div class="tstm-author-img"><img src="https://images.unsplash.com/photo-1567532939604-b6b5b0db2604?w=200"></div>
+              <div><h4 class="tstm-author-name">Robert Johnson</h4><p class="tstm-author-role">Business Owner</p></div>
             </div>
           </div>
-
-          <div class="menu-item">
-            <div class="img-box">
-              <img src="./assets/menu-3.jpg" alt="Coffee With Milk">
-              <span class="price">$9</span>
+        </div>
+        <div class="tstm-item">
+          <div class="tstm-card">
+            <p class="tstm-text">Excellent customer care and top-notch service quality.</p>
+            <div class="tstm-author">
+              <div class="tstm-author-img"><img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=200"></div>
+              <div><h4 class="tstm-author-name">Emily Davis</h4><p class="tstm-author-role">Designer</p></div>
             </div>
-            <div class="text-box">
-              <h4>Coffee With Milk</h4>
-              <p>Sit lorem ipsum et diam elitr est dolor sed duo guberg sea et et lorem dolor</p>
+          </div>
+        </div>
+        <div class="tstm-item">
+          <div class="tstm-card">
+            <p class="tstm-text">Reliable, efficient, and very creative in their work.</p>
+            <div class="tstm-author">
+              <div class="tstm-author-img"><img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=200"></div>
+              <div><h4 class="tstm-author-name">Michael Brown</h4><p class="tstm-author-role">Entrepreneur</p></div>
             </div>
           </div>
         </div>
       </div>
+      <div class="tstm-control next"><i class="fas fa-chevron-right"></i></div>
+      <div class="tstm-dots"></div>
     </div>
   </section>
-  <!-- Menu End -->
-    
+   
     <!-- Footer -->
-    <footer>
-        <div class="container">
-            <a href="#" class="logo">KOPPEE</a>
-            <p class="footer-text">&copy; 2023 KOPPEE Coffee Shop. All rights reserved.</p>
+        <div class="main-content">
+        <h1>Welcome to Coffee Haven</h1>
+        <p>Discover the art of premium coffee in a cozy atmosphere. We source our beans from ethical growers and roast them to perfection to deliver you the finest coffee experience.</p>
+        
+        <div class="coffee-types">
+            <div class="coffee-card">
+                <i class="fas fa-coffee"></i>
+                <h3>Espresso</h3>
+                <p>Strong and bold, our signature espresso blend</p>
+            </div>
+            <div class="coffee-card">
+                <i class="fas fa-mug-hot"></i>
+                <h3>Cappuccino</h3>
+                <p>Perfect balance of espresso, steamed milk, and foam</p>
+            </div>
+            <div class="coffee-card">
+                <i class="fas fa-fire"></i>
+                <h3>Cold Brew</h3>
+                <p>Slow-steeped for a smooth, refreshing taste</p>
+            </div>
+            <div class="coffee-card">
+                <i class="fas fa-cookie"></i>
+                <h3>Specialty</h3>
+                <p>Seasonal blends and unique flavor combinations</p>
+            </div>
         </div>
-    </footer>
+    </div>
+
+    <section class="footer-section">
+        <div class="footer-overlay">
+            <div class="footer-container">
+                <div class="footer-column">
+                    <h3>GET IN TOUCH</h3>
+                    <div class="contact-info">
+                        <p><i class="fas fa-map-marker-alt"></i> 123 Street, New York, USA</p>
+                        <p><i class="fas fa-phone"></i> +012 345 67890</p>
+                        <p><i class="fas fa-envelope"></i> info@example.com</p>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>FOLLOW US</h3>
+                    <p>Arnet elitr vero magna sed ipsum sit kasd sea elitr lorem rebum</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>OPEN HOURS</h3>
+                    <div class="opening-hours">
+                        <p><span class="days">MONDAY - FRIDAY</span> <span class="hours">8.00 AM - 8.00 PM</span></p>
+                        <p><span class="days">SATURDAY - SUNDAY</span> <span class="hours">2.00 PM - 8.00 PM</span></p>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>NEWSLETTER</h3>
+                    <p>Arnet elitr vero magna sed ipsum sit kasd sea elitr lorem rebum</p>
+                    <form class="newsletter-form">
+                        <input type="email" placeholder="Your Email" required>
+                        <button type="submit">Sign Up</button>
+                    </form>
+                </div>
+                
+                <div class="copyright">
+                    <p>Copyright © Domain. All Rights Reserved.</p>
+                    <p>Designed by HTML Codex Distributed by ThemeWagon</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
 
     <script>
         // Mobile Navigation Toggle
@@ -1562,6 +2565,185 @@
             setTimeout(() => {
                 messageDiv.textContent = '';
             }, 5000);
+        });
+
+        // Reserevation section 
+          const reservationForm = document.getElementById('reservationForm');
+        const popupModal = document.getElementById('popupModal');
+        const closePopup = document.getElementById('closePopup');
+        
+        reservationForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const nameInput = document.getElementById('name');
+            const emailInput = document.getElementById('email');
+            const dateInput = document.getElementById('date');
+            const timeInput = document.getElementById('time');
+            const personsInput = document.getElementById('persons');
+            const messageDiv = document.getElementById('message');
+            
+            // Check if all fields are filled
+            if (!nameInput.value.trim() || !emailInput.value.trim() || !dateInput.value || !timeInput.value || !personsInput.value) {
+                messageDiv.textContent = 'Please fill in all fields.';
+                messageDiv.style.color = '#ff4757';
+                
+                // Add red border to empty fields
+                const inputs = [nameInput, emailInput, dateInput, timeInput, personsInput];
+                inputs.forEach(input => {
+                    if (!input.value) {
+                        input.style.borderColor = '#ff4757';
+                    } else {
+                        input.style.borderColor = '#ddd';
+                    }
+                });
+                
+                return;
+            }
+            
+            // Email validation
+            const email = emailInput.value.trim();
+            const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            
+            if (!emailPattern.test(email)) {
+                messageDiv.textContent = 'Please enter a valid email address.';
+                messageDiv.style.color = '#ff4757';
+                emailInput.style.borderColor = '#ff4757';
+                return;
+            }
+            
+            // If all validations pass, show popup
+            popupModal.style.display = 'flex';
+            
+            // Reset form
+            this.reset();
+        });
+        
+        // Close popup when OK button is clicked
+        closePopup.addEventListener('click', function() {
+            popupModal.style.display = 'none';
+        });
+        
+        // Close popup when clicking outside the content
+        popupModal.addEventListener('click', function(e) {
+            if (e.target === popupModal) {
+                popupModal.style.display = 'none';
+            }
+        });
+        
+        // Remove error style when user starts typing
+        const formInputs = document.querySelectorAll('.form-input');
+        formInputs.forEach(input => {
+            input.addEventListener('input', function() {
+                this.style.borderColor = '#ddd';
+                document.getElementById('message').textContent = '';
+            });
+        });
+    //  Testimonial section
+      document.addEventListener("DOMContentLoaded", function(){
+      const track = document.querySelector(".tstm-track");
+      const items = [...document.querySelectorAll(".tstm-item")];
+      const prevBtn = document.querySelector(".tstm-control.prev");
+      const nextBtn = document.querySelector(".tstm-control.next");
+      const dotsContainer = document.querySelector(".tstm-dots");
+
+      let itemsPerSlide = getItemsPerSlide();
+      let index = itemsPerSlide; // start after clones
+      let isAnimating = false;
+
+      // Clone first & last items for infinite effect
+      items.slice(-itemsPerSlide).forEach(item=>{
+        const clone = item.cloneNode(true);
+        track.prepend(clone);
+      });
+      items.slice(0,itemsPerSlide).forEach(item=>{
+        const clone = item.cloneNode(true);
+        track.appendChild(clone);
+      });
+
+      const allSlides = document.querySelectorAll(".tstm-item");
+      const totalSlides = allSlides.length;
+
+      // create dots
+      let totalPages = Math.ceil(items.length / itemsPerSlide);
+      for(let i=0;i<totalPages;i++){
+        const dot=document.createElement("div");
+        dot.classList.add("tstm-dot");
+        if(i===0) dot.classList.add("active");
+        dot.dataset.index=i;
+        dotsContainer.appendChild(dot);
+      }
+      const dots = document.querySelectorAll(".tstm-dot");
+
+      function getItemsPerSlide(){
+        if(window.innerWidth<=600) return 1;
+        if(window.innerWidth<=992) return 2;
+        return 3;
+      }
+
+      function updatePosition(animate=true){
+        const slideWidth = allSlides[0].offsetWidth;
+        if(!animate){track.style.transition="none";}
+        else{track.style.transition="transform 0.6s ease-in-out";}
+        track.style.transform=`translateX(-${index*slideWidth}px)`;
+
+        dots.forEach(dot=>dot.classList.remove("active"));
+        dots[Math.floor((index-itemsPerSlide)/itemsPerSlide)].classList.add("active");
+      }
+
+      function nextSlide(){
+        if(isAnimating) return;
+        isAnimating=true;
+        index++;
+        updatePosition();
+      }
+
+      function prevSlide(){
+        if(isAnimating) return;
+        isAnimating=true;
+        index--;
+        updatePosition();
+      }
+
+      track.addEventListener("transitionend",()=>{
+        if(index >= totalSlides-itemsPerSlide){
+          index = itemsPerSlide;
+          updatePosition(false);
+        }
+        if(index < itemsPerSlide){
+          index = totalSlides - (2*itemsPerSlide);
+          updatePosition(false);
+        }
+        isAnimating=false;
+      });
+
+      nextBtn.addEventListener("click",nextSlide);
+      prevBtn.addEventListener("click",prevSlide);
+
+      dots.forEach(dot=>{
+        dot.addEventListener("click",function(){
+          index=(parseInt(this.dataset.index)+itemsPerSlide);
+          updatePosition();
+        });
+      });
+
+      window.addEventListener("resize",()=>{
+        itemsPerSlide=getItemsPerSlide();
+        updatePosition(false);
+      });
+
+      setInterval(nextSlide,5000);
+
+      updatePosition(false);
+    });
+    // footer 
+     // Simple form validation
+        document.querySelector('.newsletter-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const email = this.querySelector('input[type="email"]').value;
+            if (email) {
+                alert('Thank you for subscribing with: ' + email);
+                this.reset();
+            }
         });
     </script>
 </body>
